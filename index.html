@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotus 365 - Software & Spiritual Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #4a0063 0%, #2d003e 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #e6b3ff;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: #e6b3ff;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #e6b3ff;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Main Content */
+        .page-content {
+            padding: 3rem 0;
+            min-height: 70vh;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e6b3ff;
+        }
+        
+        .page-header h2 {
+            color: #4a0063;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Home Page */
+        .hero {
+            background: linear-gradient(rgba(74, 0, 99, 0.9), rgba(45, 0, 62, 0.9)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #e6b3ff;
+            color: #4a0063;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #d699ff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            border-top: 4px solid #e6b3ff;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: #4a0063;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            color: #4a0063;
+            margin-bottom: 1rem;
+        }
+        
+        .business-info {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .info-item {
+            padding: 1rem;
+            background-color: #f9f0ff;
+            border-radius: 8px;
+        }
+        
+        .info-item h4 {
+            color: #4a0063;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Privacy Policy & Terms Pages */
+        .policy-content, .terms-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section h3 {
+            color: #4a0063;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Contact Page */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .contact-info {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-details {
+            margin-top: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .contact-icon {
+            background-color: #f9f0ff;
+            color: #4a0063;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .contact-form {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #e6b3ff;
+            box-shadow: 0 0 0 3px rgba(230, 179, 255, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2d003e;
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #e6b3ff;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1.5rem;
+            color: #ddd;
+        }
+        
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #e6b3ff;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links ul li a:hover {
+            color: #e6b3ff;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 0.8rem;
+            color: #ddd;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #4a0063;
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 12px 20px;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .page-content {
+                padding: 2rem 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                width: 95%;
+            }
+            
+            .page-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .service-card, .business-info, .policy-content, .terms-content, .contact-info, .contact-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-lotus"></i>
+                </div>
+                <h1>Lotus <span>365</span></h1>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#privacy" class="nav-link">Privacy Policy</a></li>
+                    <li><a href="#terms" class="nav-link">Terms & Conditions</a></li>
+                    <li><a href="#contact" class="nav-link">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page-section">
+            <div class="container page-content">
+                <div class="hero">
+                    <h2>Welcome to Lotus 365</h2>
+                    <p>Your trusted partner for software solutions and spiritual guidance services. A registered MSME enterprise offering quality services with reliability and integrity.</p>
+                    <a href="#contact" class="btn">Get in Touch</a>
+                </div>
+                
+                <div class="page-header">
+                    <h2>Our Services</h2>
+                    <p>Professional services for your digital and spiritual needs</p>
+                </div>
+                
+                <div class="services">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3>Software Development</h3>
+                        <p>Custom software solutions, programming, and consultancy services tailored to your business requirements.</p>
+                        <p><strong>NIC Code:</strong> 62013 - Providing software support and maintenance to clients</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>IT Support & Maintenance</h3>
+                        <p>Comprehensive software support and maintenance services to ensure your systems run smoothly.</p>
+                        <p><strong>Category:</strong> Computer programming activities</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-star-and-crescent"></i>
+                        </div>
+                        <h3>Spiritual Guidance</h3>
+                        <p>Astrological and spiritualists' activities to provide guidance and insights for personal growth and decision-making.</p>
+                        <p><strong>NIC Code:</strong> 96096 - Astrological and spiritualists' activities</p>
+                    </div>
+                </div>
+                
+                <div class="page-header">
+                    <h2>Business Information</h2>
+                    <p>Registered MSME Enterprise Details</p>
+                </div>
+                
+                <div class="business-info">
+                    <p><strong>Lotus 365</strong> is a registered Micro Enterprise under the Udyam Registration scheme of the Government of India, specializing in both technology services and spiritual guidance.</p>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <h4><i class="fas fa-id-card"></i> Udyam Registration</h4>
+                            <p>UDYAM-RJ-21-0084725</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4><i class="fas fa-user"></i> Proprietor</h4>
+                            <p>Mr. Sumit</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4><i class="fas fa-calendar-alt"></i> Established</h4>
+                            <p>January 8, 2025</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4><i class="fas fa-map-marker-alt"></i> Location</h4>
+                            <p>Raipur Jatan, Jhunjhunu, Rajasthan - 333516</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4><i class="fas fa-industry"></i> Enterprise Type</h4>
+                            <p>Micro Enterprise (Manufacturing)</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4><i class="fas fa-phone"></i> Contact</h4>
+                            <p>+91 7300276518</p>
+                            <p>ndasu972@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Privacy Policy Page -->
+        <section id="privacy" class="page-section" style="display: none;">
+            <div class="container page-content">
+                <div class="page-header">
+                    <h2>Privacy Policy</h2>
+                    <p>How we collect, use, and protect your information</p>
+                </div>
+                
+                <div class="policy-content">
+                    <div class="section">
+                        <h3>1. Introduction</h3>
+                        <p>Welcome to Lotus 365. We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>2. Information We Collect</h3>
+                        <p>We may collect personal information that you voluntarily provide to us when you:</p>
+                        <ul>
+                            <li>Contact us through our website or email</li>
+                            <li>Request information about our services</li>
+                            <li>Subscribe to our newsletter</li>
+                            <li>Engage with us for business purposes</li>
+                        </ul>
+                        <p>This information may include your name, email address, phone number, and any other details you choose to provide.</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>3. How We Use Your Information</h3>
+                        <p>We use the information we collect to:</p>
+                        <ul>
+                            <li>Provide, operate, and maintain our services</li>
+                            <li>Respond to your inquiries and provide customer support</li>
+                            <li>Send you technical notices, updates, and administrative messages</li>
+                            <li>Monitor and analyze usage patterns and trends</li>
+                            <li>Comply with legal obligations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>4. Information Sharing and Disclosure</h3>
+                        <p>We do not sell, trade, or rent your personal information to third parties. We may share information only in the following circumstances:</p>
+                        <ul>
+                            <li>With your consent</li>
+                            <li>To comply with legal obligations</li>
+                            <li>To protect our rights and property</li>
+                            <li>With service providers who assist in our operations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>5. Data Security</h3>
+                        <p>We implement appropriate technical and organizational security measures to protect your personal information. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>6. Changes to This Privacy Policy</h3>
+                        <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "effective date" at the top.</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>7. Contact Us</h3>
+                        <p>If you have questions or concerns about this Privacy Policy, please contact us at:</p>
+                        <p><strong>Email:</strong> ndasu972@gmail.com<br>
+                        <strong>Phone:</strong> +91 7300276518<br>
+                        <strong>Address:</strong> Raipur Jatan, Jhunjhunu, Rajasthan - 333516</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Terms & Conditions Page -->
+        <section id="terms" class="page-section" style="display: none;">
+            <div class="container page-content">
+                <div class="page-header">
+                    <h2>Terms & Conditions</h2>
+                    <p>Legal terms governing the use of our services</p>
+                </div>
+                
+                <div class="terms-content">
+                    <div class="section">
+                        <h3>1. Acceptance of Terms</h3>
+                        <p>By accessing and using the services of Lotus 365, you accept and agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use our services.</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>2. Services Provided</h3>
+                        <p>Lotus 365 provides software development, IT support, maintenance services, and spiritual guidance services as per the details mentioned in our Udyam Registration Certificate (UDYAM-RJ-21-0084725).</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>3. Intellectual Property</h3>
+                        <p>All content, trademarks, logos, and intellectual property displayed on this website or provided through our services are the property of Lotus 365 or their respective owners. You may not use, reproduce, or distribute any content without prior written permission.</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>4. User Responsibilities</h3>
+                        <p>When using our services, you agree to:</p>
+                        <ul>
+                            <li>Provide accurate and complete information</li>
+                            <li>Use the services only for lawful purposes</li>
+                            <li>Not attempt to disrupt or interfere with our services</li>
+                            <li>Respect the intellectual property rights of Lotus 365</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>5. Limitation of Liability</h3>
+                        <p>Lotus 365 shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use or inability to use our services. Our liability is limited to the maximum extent permitted by law.</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>6. Service Modifications</h3>
+                        <p>We reserve the right to modify, suspend, or discontinue any part of our services at any time without prior notice. We are not liable to you or any third party for any modification, suspension, or discontinuance of services.</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>7. Governing Law</h3>
+                        <p>These Terms and Conditions shall be governed by and construed in accordance with the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts in Jhunjhunu, Rajasthan.</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3>8. Contact Information</h3>
+                        <p>For any questions regarding these Terms and Conditions, please contact us:</p>
+                        <p><strong>Lotus 365</strong><br>
+                        Raipur Jatan, Jhunjhunu, Rajasthan - 333516<br>
+                        Phone: +91 7300276518<br>
+                        Email: ndasu972@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Us Page -->
+        <section id="contact" class="page-section" style="display: none;">
+            <div class="container page-content">
+                <div class="page-header">
+                    <h2>Contact Us</h2>
+                    <p>Get in touch with Lotus 365 for your service needs</p>
+                </div>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Our Contact Details</h3>
+                        <p>Feel free to reach out to us for any inquiries about our software services or spiritual guidance.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4>Registered Address</h4>
+                                    <p>Ward no 11, Sumit Satyavir<br>
+                                    Raipur Jatan, Block: Raipur Jatan<br>
+                                    Jhunjhunu, Rajasthan - 333516</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4>Phone Number</h4>
+                                    <p>+91 7300276518</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4>Email Address</h4>
+                                    <p>ndasu972@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-id-card"></i>
+                                </div>
+                                <div>
+                                    <h4>Udyam Registration</h4>
+                                    <p>UDYAM-RJ-21-0084725</p>
+                                    <p>Registered on: January 8, 2026</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div>
+                                    <h4>Bank Details</h4>
+                                    <p>Bank of Baroda<br>
+                                    Account: 20590100005755<br>
+                                    IFSC: BARBOGHARDA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Send Us a Message</h3>
+                        <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+                        
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service">Service Interested In</label>
+                                <select id="service" class="form-control">
+                                    <option value="">Select a service</option>
+                                    <option value="software">Software Development</option>
+                                    <option value="support">IT Support & Maintenance</option>
+                                    <option value="spiritual">Spiritual Guidance</option>
+                                    <option value="other">Other Inquiry</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Your Message</label>
+                                <textarea id="message" class="form-control" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Lotus 365</div>
+                    <p>A registered Micro Enterprise (UDYAM-RJ-21-0084725) providing software solutions and spiritual guidance services with integrity and professionalism.</p>
+                    <p>Registered under MSME, Government of India.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" class="footer-nav-link">Home</a></li>
+                        <li><a href="#privacy" class="footer-nav-link">Privacy Policy</a></li>
+                        <li><a href="#terms" class="footer-nav-link">Terms & Conditions</a></li>
+                        <li><a href="#contact" class="footer-nav-link">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Raipur Jatan, Jhunjhunu, Rajasthan - 333516</p>
+                    <p><i class="fas fa-phone"></i> +91 7300276518</p>
+                    <p><i class="fas fa-envelope"></i> ndasu972@gmail.com</p>
+                    <p><i class="fas fa-id-badge"></i> UDYAM-RJ-21-0084725</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Lotus 365. All Rights Reserved. | Udyam Registration: UDYAM-RJ-21-0084725 | Date of Registration: 08/01/2026</p>
+                <p>This website is for informational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link, .footer-nav-link');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navMenu');
+            const pageSections = document.querySelectorAll('.page-section');
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('show');
+            });
+            
+            // Navigation click handler
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    
+                    // Hide all sections
+                    pageSections.forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    
+                    // Show target section
+                    document.getElementById(targetId).style.display = 'block';
+                    
+                    // Update active class
+                    navLinks.forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Close mobile menu if open
+                    navMenu.classList.remove('show');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form values
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const service = document.getElementById('service').value;
+                    
+                    // Simple validation
+                    if (name && email) {
+                        // In a real application, you would send this data to a server
+                        alert(`Thank you ${name}! Your message has been received. We will contact you at ${email} regarding ${service ? service : 'your inquiry'} soon.`);
+                        contactForm.reset();
+                    } else {
+                        alert('Please fill in all required fields.');
+                    }
+                });
+            }
+            
+            // Show home page by default
+            document.getElementById('home').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
